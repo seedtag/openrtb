@@ -23,7 +23,10 @@ func TestEID_Clone(t *testing.T) {
 		{
 			name: "fully populated eid",
 			e: &EID{
-				Source: "example.com",
+				Inserter: "inserter.com",
+				Matcher:  "matcher.com",
+				MM:       adcom1.MatchMethodInference,
+				Source:   "example.com",
 				UIDs: []UID{
 					{
 						ID:    "uid1",
@@ -53,6 +56,9 @@ func TestEID_Clone(t *testing.T) {
 			}
 
 			// Test primitive fields
+			if clone.Inserter != tt.e.Inserter || clone.Matcher != tt.e.Matcher || clone.MM != tt.e.MM {
+				t.Errorf("Clone() provenance = %v/%v/%v, want %v/%v/%v", clone.Inserter, clone.Matcher, clone.MM, tt.e.Inserter, tt.e.Matcher, tt.e.MM)
+			}
 			if clone.Source != tt.e.Source {
 				t.Errorf("Clone() Source = %v, want %v", clone.Source, tt.e.Source)
 			}
