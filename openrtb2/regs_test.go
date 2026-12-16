@@ -7,6 +7,7 @@ import (
 
 func TestRegs_Clone(t *testing.T) {
 	gdpr := int8(1)
+	coppa := int8(1)
 
 	tests := []struct {
 		name string
@@ -23,7 +24,7 @@ func TestRegs_Clone(t *testing.T) {
 		{
 			name: "fully populated regs",
 			r: &Regs{
-				COPPA:     1,
+				COPPA:     &coppa,
 				GDPR:      &gdpr,
 				USPrivacy: "1YNY",
 				GPP:       "DBACNYA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA",
@@ -45,8 +46,13 @@ func TestRegs_Clone(t *testing.T) {
 			}
 
 			// Test primitive fields
-			if clone.COPPA != tt.r.COPPA {
-				t.Errorf("Clone() COPPA = %v, want %v", clone.COPPA, tt.r.COPPA)
+			if tt.r.COPPA != nil {
+				if clone.COPPA == tt.r.COPPA {
+					t.Error("Clone() should create a new pointer for COPPA")
+				}
+				if *clone.COPPA != *tt.r.COPPA {
+					t.Errorf("Clone() COPPA = %v, want %v", *clone.COPPA, *tt.r.COPPA)
+				}
 			}
 			if clone.USPrivacy != tt.r.USPrivacy {
 				t.Errorf("Clone() USPrivacy = %v, want %v", clone.USPrivacy, tt.r.USPrivacy)

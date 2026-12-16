@@ -76,6 +76,8 @@ func (r *Regs) Clone() *Regs {
 
 	clone := *r
 
+	clone.COPPA = cloneInt8Ptr(r.COPPA)
+
 	// Deep copy GDPR
 	if r.GDPR != nil {
 		gdpr := *r.GDPR

@@ -8,6 +8,7 @@ import (
 )
 
 func TestBidRequest_Clone(t *testing.T) {
+	coppa := int8(1)
 	secure := int8(1)
 	width := int64(300)
 	height := int64(250)
@@ -101,7 +102,7 @@ func TestBidRequest_Clone(t *testing.T) {
 					Ext:    json.RawMessage(`{"source_key":"value"}`),
 				},
 				Regs: &Regs{
-					COPPA: 1,
+					COPPA: &coppa,
 					Ext:   json.RawMessage(`{"regs_key":"value"}`),
 				},
 				Ext: json.RawMessage(`{"request_key":"value"}`),
@@ -253,9 +254,9 @@ func TestBidRequest_Clone(t *testing.T) {
 				if clone.Regs == tt.br.Regs {
 					t.Error("Clone() should create a new pointer for Regs")
 				}
-				originalCOPPA := tt.br.Regs.COPPA
-				tt.br.Regs.COPPA = 0
-				if clone.Regs.COPPA != originalCOPPA {
+				originalCOPPA := *tt.br.Regs.COPPA
+				*tt.br.Regs.COPPA = 0
+				if *clone.Regs.COPPA != originalCOPPA {
 					t.Error("Clone() should create deep copy of Regs")
 				}
 			}
